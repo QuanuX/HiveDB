@@ -1,0 +1,22 @@
+HiveDB
+Copyright (c) 2026 QuanuX
+
+QuanuX is the sole copyright holder of the HiveDB code. QuanuX develops
+and maintains HiveDB internally and does not accept outside contributions.
+
+HiveDB is free software. You can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the
+Free Software Foundation, version 3 only (SPDX AGPL-3.0-only).
+
+HiveDB is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with HiveDB. If not, see <https://www.gnu.org/licenses/>.
+
+HiveDB uses BLAKE3 1.8.2 under its upstream CC0 1.0 dedication.
+The build retrieves a verified upstream archive or uses an offline copy.
+The installed blake3/ directory alongside this notice contains the
+upstream license files. See cmake/Blake3Source.cmake for the exact revision.
