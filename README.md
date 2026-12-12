@@ -6,6 +6,51 @@ HiveDB records the path from a market update to a trading decision, an order and
 
 A quote can arrive after an order even though the exchange timestamp puts it first. HiveDB preserves **both exchange time and arrival order**. You can reconstruct the market as the strategy saw it at the moment of decision, then replay the complete session to see what arrived later.
 
+## Install with Conda
+
+In a terminal with Conda initialized, choose one of the two [HiveDB channels on Anaconda](https://anaconda.org/QuanuX/hivedb).
+
+- **Linux** (x86-64 or ARM64, glibc 2.38+) and **macOS** (Intel or Apple silicon, macOS 13+) include the writer, reader and C++ library.
+- **Windows x64** includes the read-only viewer.
+
+### Rolling release
+
+Install the latest build in a new environment.
+
+```sh
+conda create -n hivedb --override-channels -c QuanuX/label/rolling hivedb
+conda activate hivedb
+hive --help
+```
+
+Update the rolling environment when you want a newer build.
+
+```sh
+conda update -n hivedb --override-channels -c QuanuX/label/rolling hivedb
+```
+
+### Beta launch
+
+To reproduce the original beta, select version `0.1.0b1` in a separate environment.
+
+```sh
+conda create -n hivedb-beta --override-channels -c QuanuX/label/beta hivedb=0.1.0b1
+conda activate hivedb-beta
+hive --help
+```
+
+### Verify a trading session
+
+On Linux or macOS, run the packaged example in either activated environment. It records a synthetic quote, decision, order and fill, then checks the replay.
+
+```sh
+session="$(mktemp -d)/session"
+hivedb-trading-session "$session"
+hive record-verify "$session"
+```
+
+Look for `records=4 generation=4` and the same root digest in both outputs.
+
 ## Where HiveDB fits
 
 | In your trading system | What to record | What you can reconstruct |
@@ -18,7 +63,7 @@ A quote can arrive after an order even though the exchange timestamp puts it fir
 
 Your application supplies the events and their relationships. For each decision, save the last visible arrival in each input stream along with its file ID. Use the decision ID on the order and the order ID on each execution. This lets a reviewer start at a fill and work back to the exact market inputs.
 
-## Try a trading session
+## Build and run from source
 
 Build on Linux or macOS with CMake 3.31+, Ninja, a C++26 compiler and a C11 compiler for the digest library.
 
