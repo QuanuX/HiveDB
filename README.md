@@ -1,6 +1,20 @@
-# HiveDB
+<h1 align="center">
+  <a href="https://quanux.org/HiveDB">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/hivedb.webp">
+      <img src=".github/assets/hivedb.svg" width="100%" alt="HiveDB by QuanuX — Capture every tick. Reconstruct every trade.">
+    </picture>
+  </a>
+</h1>
 
-**QuanuX · Beta 0.1.0 · Embedded C++26 storage for trading systems**
+<p align="center"><strong>Embedded C++26 storage for trading systems · Public beta 0.1.0</strong></p>
+
+<p align="center">
+  <a href="#install-with-conda">Install HiveDB</a> &nbsp; · &nbsp;
+  <a href="https://quanux.org/HiveDB#replay">Trace a trade</a> &nbsp; · &nbsp;
+  <a href="#engine-performance">Benchmarks</a> &nbsp; · &nbsp;
+  <a href="#build-and-run-from-source">Build from source</a>
+</p>
 
 HiveDB records the path from a market update to a trading decision, an order and its execution. Embed the library in your application to capture events as they happen. Use the same files for research, replay, execution analysis and compliance review.
 
@@ -61,7 +75,11 @@ Look for `records=4 generation=4` and the same root digest in both outputs.
 | Research and replay | Verified snapshots, exchange-time ranges and arrival cutoffs | Repeatable inputs for a backtest or an incident review |
 | Compliance and operations | Linked events, commit receipts and independently retained file identities and digests | A verifiable record of what the system observed, decided and sent |
 
-Your application supplies the events and their relationships. For each decision, save the last visible arrival in each input stream along with its file ID. Use the decision ID on the order and the order ID on each execution. This lets a reviewer start at a fill and work back to the exact market inputs.
+### Sparse vectors and event graphs
+
+Give each feature a stable position in a [wide record](include/hivedb/records.hpp). A row can hold up to 1,048,576 populated fields within the 320 MiB encoded batch limit. HiveDB preserves the difference between a missing value and an empty one.
+
+Your application supplies the events and their relationships. For each decision, save the last visible arrival in each input stream along with its file ID. Use the decision ID on the order and the order ID on each execution. [Follow the links from a fill to its quote](https://quanux.org/HiveDB#replay) and inspect the sparse fields for each event.
 
 ## Build and run from source
 
