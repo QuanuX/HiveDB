@@ -7,18 +7,19 @@
   </a>
 </h1>
 
-<p align="center"><strong>Embedded C++26 storage for trading systems · Public beta 0.1.0</strong></p>
+<p align="center"><strong>Embedded C++26 storage for trading systems · <a href="https://github.com/QuanuX/HiveDB/releases/tag/v0.1.0-beta.1">Public beta 0.1.0</a></strong></p>
 
 <p align="center">
   <a href="#install-with-conda">Install HiveDB</a> &nbsp; · &nbsp;
   <a href="https://quanux.org/HiveDB#replay">Trace a trade</a> &nbsp; · &nbsp;
   <a href="#engine-performance">Benchmarks</a> &nbsp; · &nbsp;
+  <a href="#mcp-server">MCP Server</a> &nbsp; · &nbsp;
   <a href="#build-and-run-from-source">Build from source</a>
 </p>
 
 HiveDB records the path from a market update to a trading decision, an order and its execution. Embed the library in your application to capture events as they happen. Use the same files for research, replay, execution analysis and compliance review.
 
-A quote can arrive after an order even though the exchange timestamp puts it first. HiveDB preserves **both exchange time and arrival order**. You can reconstruct the market as the strategy saw it at the moment of decision, then replay the complete session to see what arrived later.
+A quote can arrive after an order even though the exchange timestamp puts it first. HiveDB preserves **both exchange time and arrival order**. Record which inputs the strategy processed before each decision. You can then replay those inputs and compare them with the complete session to see what arrived later.
 
 ## Install with Conda
 
@@ -63,7 +64,7 @@ hivedb-trading-session "$session"
 hive record-verify "$session"
 ```
 
-Look for `records=4 generation=4` and the same root digest in both outputs.
+The example prints four events. The verification command should report `records=4 generation=4` and the same root digest.
 
 ## Where HiveDB fits
 
@@ -79,7 +80,19 @@ Look for `records=4 generation=4` and the same root digest in both outputs.
 
 Give each feature a stable position in a [wide record](include/hivedb/records.hpp). A row can hold up to 1,048,576 populated fields within the 320 MiB encoded batch limit. HiveDB preserves the difference between a missing value and an empty one.
 
-Your application supplies the events and their relationships. For each decision, save the last visible arrival in each input stream along with its file ID. Use the decision ID on the order and the order ID on each execution. [Follow the links from a fill to its quote](https://quanux.org/HiveDB#replay) and inspect the sparse fields for each event.
+Your application supplies the events and their relationships. For each decision, save the last arrival the strategy processed in each input stream along with its file ID. Use the decision ID on the order and the order ID on each execution. [Follow the links from a fill to its quote](https://quanux.org/HiveDB#replay) and inspect the sparse fields for each event.
+
+## MCP server
+
+The [HiveDB Model Context Protocol (MCP) server](https://github.com/QuanuX/hivedb-mcp) runs locally against one closed capture. Six read-only tools and three skills let an agent replay ticks at an arrival cutoff, inspect linked records and receipts, or [find timestamped points inside a geographic area](https://github.com/QuanuX/hivedb-mcp/blob/v0.1.0/docs/geospatial.md) that crosses the international date line.
+
+[Download the server and skills](https://github.com/QuanuX/hivedb-mcp/releases/tag/v0.1.0) · [Set up Codex, Antigravity, Cursor or Claude](https://github.com/QuanuX/hivedb-mcp/blob/v0.1.0/docs/clients.md)
+
+For a first investigation, run the [trading session example](#verify-a-trading-session). Use the absolute path printed by `echo "$session"` as the server’s `--capture` argument. Ask your agent to use the HiveDB Records skill.
+
+> Trace fill F1 back to its quote. For each of the four records, read field 2 for the ID and field 3 for the source. Report the decision reason from field 7 and check the receipt for request 4 against the snapshot root.
+
+The trace should read **F1 → O1 → D1 → Q1**. The recorded reason is `ask at or below 20.05`. The server cannot submit orders or change the capture. Use a dataset you can share with your agent’s model provider.
 
 ## Build and run from source
 
@@ -129,15 +142,26 @@ The [tick example](examples/replay.sh) writes five ticks, retries a batch and ch
 
 ## Engine performance
 
-QuanuX measured the following results in separate Linux x86-64 engine trials using synthetic ticks and local NVMe. Ingestion counts durable writes through the last completed write.
+QuanuX tested the native engine on Linux with fixed-width synthetic ticks and local NVMe. These results from the [storage placement study](docs/qualification/storage.md) use four cores and two separate drives. Each figure is the median of four runs.
 
-| Workload | Result | Configuration |
-|---|---:|---|
-| Single-core bursts | **9.979 million ticks/s** | Median across 12 burst windows of 287–428 ms at 10 million offered ticks/s on Intel I4i |
-| Parallel capture | **44.82 million ticks/s** | Median over four rounds with eight ordered streams, four cores, two NVMe devices and a full backlog on Intel I7ie |
-| Primary host loss | **Zero acknowledged ticks lost** | Three externally coordinated EC2 trials with a batch in flight and independent receipt verification |
+| Host | Eight streams, full backlog | Four streams, 40M ticks/s offered | Paced p99 |
+|---|---:|---:|---:|
+| Graviton `i9g.4xlarge` · ARM64 | **70.16M ticks/s** | **39.912M ticks/s** | **0.789 ms** |
+| Intel `i7ie.2xlarge` · x86-64 | **44.82M ticks/s** | **39.020M ticks/s** | **3.454 ms** |
 
-The throughput figures describe the fixed-width tick path. Measure your own event sizes, batch policy, storage and replication configuration before sizing a deployment.
+The backlog test kept all eight writers busy. The paced test offered 10 million ticks/s per stream for 157 ms. Rates include time through the last durable write. Paced p99 measures the time from a batch’s scheduled arrival to durable completion.
+
+- **Core scaling.** With the same eight streams and two drives, moving from two to four Intel cores raised throughput from 22.85M to 44.82M ticks/s, a **1.96×** gain.
+- **Single-core bursts.** One Intel I4i core delivered a median of **9.979M durable ticks/s** across 12 peak windows of 287–428 ms at 10M offered, with **1.625 ms** burst p99. The [burst study](docs/qualification/durable-bursts.md) compares one core, two cores and adaptive placement.
+- **Replay verification.** Across 280 storage trials, the writers accepted every submission. QuanuX replayed **1,547,698,176 ticks** in order and verified **755,712 batch receipts**. Segment digests matched across runs for all 256 combinations of input seed, stream and segment number.
+
+These short, single-copy trials used benchmark builds. For deployment sizing, measure sustained intake with your own record widths, batch policy, hardware and replication settings.
+
+### Recovery after primary host loss
+
+**All 2,048 acknowledged ticks survived each of three live EC2 primary terminations.** QuanuX terminated the primary without OS shutdown, losing its local NVMe storage. An external controller promoted the surviving replica, copied it to a warm replacement and retried the pending 256-tick batch with the original input. The final files matched byte for byte and contained that batch exactly once.
+
+In the December 12 trial, mirrored writes resumed **2.072 seconds after EC2 confirmed termination**, or **19.113 seconds from the termination request**. The [host-loss report](docs/qualification/host-loss.md) covers all three trials, the independent receipt checks and the role of the external controller.
 
 ## Integrate the library
 
