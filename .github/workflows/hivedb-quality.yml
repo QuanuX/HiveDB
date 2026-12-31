@@ -29,6 +29,8 @@ jobs:
       CMAKE_BUILD_PARALLEL_LEVEL: 2
       CMAKE_GENERATOR: Ninja
       CTEST_PARALLEL_LEVEL: 1
+      # Manual C++ extraction needs a full CodeQL database on every run.
+      CODEQL_OVERLAY_DATABASE_MODE: 'none'
       LC_ALL: C
     steps:
       - name: Check maintainer authority and current main revision
