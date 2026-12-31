@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+set -euo pipefail
+export LC_ALL=C
+usage() {
+    cat <<'HELP'
+QuanuX HiveDB 0.2.0rc4 · rolling beta
+hive-plugins list
+hive-plugins plan|verify|install (--plugin ID | --suite NAME)... [--prefix DIR] [--deps PATHS]
+Suites: research, sql, lake, resilience, all. Repeat flags to combine selections.
+Install builds pinned source. Requires CMake 3.31+, C++26 and relevant development
+libraries. --deps takes semicolon-separated CMake prefixes. Installation never starts services.
+HELP
+}
+die(){ echo "hive-plugins: $*" >&2; exit 2; }
+action=${1:-help}
+case "$action" in
+    help|-h|--help) usage; exit 0;;
+    list|plan|verify|install) shift;;
+    *) die "unknown command: $action";;
+esac
+sdk=$(cd -P "$(dirname "$0")/.." && pwd)
+root="$sdk/share/HiveDB/rolling"
+lock="$root/components.lock"
+out="$sdk/opt/hivedb/0.2.0rc4"
+extra=
+ids='plugin_api indexed ohlc geometry ordered_ingress parallel runtime writer_runtime writer_control c arrow parquet lake lake_s3 fence flatfile pipeline duckdb postgres vectors recovery quorum'
+deps(){
+    case "$1" in
+        indexed|ohlc|geometry|ordered_ingress|parallel|runtime|arrow|vectors) echo plugin_api;;
+        writer_runtime) echo runtime;;
+        writer_control) echo writer_runtime;;
+        parquet|pipeline) echo arrow;;
+        lake) echo parquet;;
+        lake_s3) echo lake;;
+        duckdb|postgres) echo pipeline;;
+        recovery) echo fence;;
+    esac
+}
+if [[ "$action" == list ]]; then
+    [[ $# == 0 ]] || die 'list takes no options'
+    for id in $ids; do printf '%-18s %s\n' "$id" "$(deps "$id")"; done
+    exit
+fi
+selected=' '
+select_id(){
+    [[ "$1" =~ ^[a-z0-9_]+$ && " $ids " == *" $1 "* ]] || die "unknown plugin: $1"
+    if [[ "$selected" != *" $1 "* ]]; then
+        local d
+        for d in $(deps "$1"); do select_id "$d"; done
+        selected+="$1 "
+    fi
+}
+while [[ $# -gt 0 ]]; do
+    [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || die "expected a value after $1"
+    case "$1" in
+        --plugin) select_id "$2";;
+        --suite)
+            case "$2" in
+                research) members='runtime indexed geometry ohlc vectors';;
+                sql) members='flatfile duckdb postgres';;
+                lake) members='lake lake_s3';;
+                resilience) members='fence writer_control recovery quorum';;
+                all) members=$ids;;
+                *) die "unknown suite: $2";;
+            esac
+            for id in $members; do select_id "$id"; done;;
+        --prefix) out=$2;;
+        --deps) extra=$2;;
+        *) die "unknown flag: $1";;
+    esac
+    shift 2
+done
+[[ "$selected" != ' ' ]] || die "select --plugin ID or --suite NAME"
+if [[ "$action" == plan ]]; then
+    for id in $ids; do if [[ "$selected" == *" $id "* ]]; then echo "$id"; fi; done
+    exit 0
+fi
+if command -v sha256sum >/dev/null; then hash=(sha256sum); else hash=(shasum -a 256); fi
+check(){ [[ "$("${hash[@]}" < "$1" | cut -c1-64)" == "$2" ]] || die "digest mismatch: $1"; }
+check "$lock" 0e4e2687fa2c77054869927831e00973a50685e236809b4fc9c02f7bf3f8df5c
+while read -r name commit digest; do
+    id=${name#hivedb-}
+    id=${id//-/_}
+    [[ "$selected" == *" $id "* ]] || continue
+    dir="$root/sources/$name"
+    [[ -d "$dir" && ! -L "$dir" && ! -L "$root/sources" ]] || die "missing or linked: $name"
+    (
+        cd "$dir"
+        [[ -z "$(find . ! -type f ! -type d -print -quit)" ]] || die "unexpected member: $name"
+        check SHA256SUMS "$digest"
+        diff -u <(cut -c67- SHA256SUMS | sort) <(find . -type f ! -path ./SHA256SUMS | sed 's|^./||' | sort) || die "inventory mismatch: $name"
+        "${hash[@]}" -c SHA256SUMS >/dev/null || die "content mismatch: $name"
+    )
+    printf 'verified %s %s\n' "$id" "$commit"
+done < "$lock"
+[[ "$action" == install ]] || exit 0
+command -v cmake >/dev/null || die 'CMake 3.31+ required'
+[[ "$out" != *';'* && "$sdk" != *';'* ]] || die 'prefixes cannot contain semicolons'
+mkdir -p -- "$out"
+out=$(cd -P -- "$out" && pwd)
+[[ "$out" != / && "$out" != "$sdk" ]] || die 'choose a dedicated module directory'
+mkdir "$out/.installing" || die "busy or interrupted install at $out"
+stage=$(mktemp -d "$out/.stage.XXXXXXXX")
+trap 'rm -rf -- "$stage"; rmdir "$out/.installing"' EXIT
+export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}
+paths="$sdk"
+for id in $ids; do
+    [[ "$selected" == *" $id "* ]] || continue
+    name="hivedb-${id//_/-}"
+    dest="$out/$id"
+    if [[ -e "$dest" || -L "$dest" ]]; then
+        [[ ! -L "$dest" && -f "$dest/.release" && "$(cat "$dest/.release")" == "0.2.0rc4 $id $sdk" ]] || die "unmanaged destination: $dest"
+    else
+        cmake -S "$root/sources/$name" -B "$stage/build-$id" -DCMAKE_BUILD_TYPE=Release \
+            "-DCMAKE_PREFIX_PATH=$paths;$extra" "-DCMAKE_INSTALL_PREFIX=$stage/$id" \
+            -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF
+        cmake --build "$stage/build-$id" --target install --config Release
+        printf '0.2.0rc4 %s %s\n' "$id" "$sdk" > "$stage/$id/.release"
+        mv "$stage/$id" "$dest"
+    fi
+    paths="$dest;$paths"
+    for tool in "$dest"/bin/*; do
+        [[ -f "$tool" && -x "$tool" ]] || continue
+        mkdir -p "$out/bin"
+        link="$out/bin/${tool##*/}"
+        if [[ ! -L "$link" || "$(readlink "$link")" != "../$id/bin/${tool##*/}" ]]; then
+            ln -s "../$id/bin/${tool##*/}" "$link"
+        fi
+    done
+done
+printf 'Module prefix: %s\nAdd to PATH: %s/bin\nCMAKE_PREFIX_PATH: %s\n' "$out" "$out" "$paths"

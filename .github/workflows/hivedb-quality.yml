@@ -1,0 +1,65 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+name: HiveDB security and quality
+run-name: HiveDB review ${{ inputs.batch }}
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Release queue reference
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: hivedb-quality
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'QuanuX/HiveDB' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    env:
+      CC: clang-18
+      CXX: clang++-18
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+      CMAKE_GENERATOR: Ninja
+      CTEST_PARALLEL_LEVEL: 1
+      LC_ALL: C
+    steps:
+      - name: Check maintainer authority and current main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INVOKER: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          for actor in "$GITHUB_ACTOR" "$INVOKER"; do
+            role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$actor/permission" --jq .role_name)
+            case "$role" in admin|maintain) ;; *) echo "Maintainer authorization required" >&2; exit 1;; esac
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Check out the selected repository without retaining credentials
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Select verified dependencies
+        run: bash .github/quality/build.sh prepare
+      - name: Initialize CodeQL for the native build
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: c-cpp
+          build-mode: manual
+          queries: security-and-quality
+      - name: Compile the selected checkout and verify its installed interface
+        run: bash .github/quality/build.sh compile
+      - name: Publish security and quality analysis
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          category: /language:c-cpp
+          wait-for-processing: true
+      - name: Run focused native tests serially
+        run: bash .github/quality/build.sh check

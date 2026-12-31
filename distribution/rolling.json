@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "product": "QuanuX HiveDB",
+  "stream": "rolling",
+  "stage": "beta",
+  "distribution": "0.2.0rc4",
+  "core": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "documentation": "https://quanux.org/HiveDB#install",
+  "conda": {
+    "package": "hivedb",
+    "channels": [
+      "QuanuX/label/rolling",
+      "QuanuX/label/beta"
+    ],
+    "builds": [
+      {
+        "platform": "linux-64",
+        "file": "hivedb-0.2.0rc4-h09ab9a3_0.conda",
+        "sha256": "dedf0945f26e11c758bd5254217d8788edf5bdb0ec5768e2912f17013c7b8b2a"
+      },
+      {
+        "platform": "linux-aarch64",
+        "file": "hivedb-0.2.0rc4-h09ab9a3_0.conda",
+        "sha256": "449430c77f517ce036f910cb4b38b66c2ddc53072c9ad49507bc1163bb810e3b"
+      },
+      {
+        "platform": "osx-64",
+        "file": "hivedb-0.2.0rc4-h09ab9a3_0.conda",
+        "sha256": "b97e27558e351dcc3370df3f8bb401f117d29c0f214aab8e3cd77e4394decbaf"
+      },
+      {
+        "platform": "osx-arm64",
+        "file": "hivedb-0.2.0rc4-h09ab9a3_0.conda",
+        "sha256": "75d3e6ff19c37b2c30618e583a58c0c93e9f0a1f4c97c56d0a25b9fb2c6c9cda"
+      },
+      {
+        "platform": "win-64",
+        "file": "hivedb-0.2.0rc4-h09ab9a3_0.conda",
+        "sha256": "5a632613d98f2a0fd60e0cac0fe6beeeef6eb721bcfde4a477aad159f2957d1d"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/HiveDB-0.2.0rc4-linux-64.tar.gz",
+      "sha256": "2b4b2e9fa9543bd1a0b95c14331c590ca208bded8d4427c8902c533913c284fc"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/HiveDB-0.2.0rc4-linux-aarch64.tar.gz",
+      "sha256": "80a40f94d5f38aeaeef4c52f69e14a1d7a28e031536133c62cb36ef6aa13ec0f"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/HiveDB-0.2.0rc4-osx-64.tar.gz",
+      "sha256": "b5b74333bc8aaf2a97df60ada21d28b7994cf3cdb4adc23afa193deb44c6dbc7"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/HiveDB-0.2.0rc4-osx-arm64.tar.gz",
+      "sha256": "1d2cae45cf03c75d3b55e1ebcc4804614cca43459cbd8e7077e23eb153d3f997"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/HiveDB-0.2.0rc4-source.tar.gz",
+      "sha256": "2a4560ccaf8ae289bff0495be42b6fd3a3d84c9db2f9d92bd1cc487a3f053e46"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/HiveDB-0.2.0rc4-win-64.zip",
+      "sha256": "08f591c3c18c92bdbb2c341e723c2021d3c36f687e05f0ce39fdfa7a6127ecc6"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/QuanuX-HiveDB-0.2.0-White-Paper.md",
+      "sha256": "6d2e195eb25e78c0f65ba1b9a2156d3c437dab7f05c317ad1df7489fdc644bb0"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/QuanuX-HiveDB-0.2.0-White-Paper.pdf",
+      "sha256": "0b421893fae1e4006f98be974aa2c85744f59f23c2845bd811fd0c0391f5791b"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/README.md",
+      "sha256": "d1411d96662e74d41bc2c9f213c6766cf805af8295535a153b8ec40ab64690f0"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/decision.json",
+      "sha256": "7d7ae025a2a2948eada143372514304873c474063dc17a67e8285980284c46c3"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/sql.csv",
+      "sha256": "9be9dbf2fa31f90e3a00f990d7f37803fcbb1c7722c0da26bb006ba182b6152a"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/temporal.csv",
+      "sha256": "ef5e6471afa6d700666758aca108bf2384ddc7927b223743b5154a3bbd108c24"
+    },
+    {
+      "url": "https://downloads.quanux.org/hivedb/0.2.0rc4/vm-loss.csv",
+      "sha256": "f2b921ea3e7a79f67bab6924187960c771dbda116b044a81909ae0cf7b4d3ce8"
+    }
+  ],
+  "component_distribution": "source",
+  "component_targets": [
+    "linux-64",
+    "linux-aarch64",
+    "osx-64",
+    "osx-arm64"
+  ],
+  "installation": "hive-plugins install --plugin ID or hive-plugins install --suite NAME",
+  "suites": {
+    "research": [
+      "plugin_api",
+      "indexed",
+      "ohlc",
+      "geometry",
+      "runtime",
+      "vectors"
+    ],
+    "sql": [
+      "plugin_api",
+      "arrow",
+      "flatfile",
+      "pipeline",
+      "duckdb",
+      "postgres"
+    ],
+    "lake": [
+      "plugin_api",
+      "arrow",
+      "parquet",
+      "lake",
+      "lake_s3"
+    ],
+    "resilience": [
+      "plugin_api",
+      "runtime",
+      "writer_runtime",
+      "writer_control",
+      "fence",
+      "recovery",
+      "quorum"
+    ],
+    "all": [
+      "plugin_api",
+      "indexed",
+      "ohlc",
+      "geometry",
+      "ordered_ingress",
+      "parallel",
+      "runtime",
+      "writer_runtime",
+      "writer_control",
+      "c",
+      "arrow",
+      "parquet",
+      "lake",
+      "lake_s3",
+      "fence",
+      "flatfile",
+      "pipeline",
+      "duckdb",
+      "postgres",
+      "vectors",
+      "recovery",
+      "quorum"
+    ]
+  },
+  "components": [
+    {
+      "id": "plugin_api",
+      "name": "hivedb-plugin-api",
+      "version": "0.2.0-rc.1",
+      "commit": "9dad7e9b2bcc7cd56a4960eb8cda3c7af08939a3",
+      "manifest_sha256": "5f30065ac74f5646f859a4a8230e8e168c23e4e2c70f486cae5a4b5e525b6e57",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-plugin-api-0.2.0-rc.1.tar.gz",
+      "requires_components": [],
+      "sha256": "782ae62f5206f5578b79ff8c3d62d77b8e156880a173989277506cf120dd85b8"
+    },
+    {
+      "id": "indexed",
+      "name": "hivedb-indexed",
+      "version": "0.2.0-rc.1",
+      "commit": "25cb30531a66a6cc154ce2b0457e09165e3845c3",
+      "manifest_sha256": "fa2216078014910326042b357268ff497a21e08db3fe5be372481c9523d2771c",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-indexed-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "03a33a661b9db3b02a0d8d8715c73647484b8ac34b7452235a0815c9a3180fcf"
+    },
+    {
+      "id": "ohlc",
+      "name": "hivedb-ohlc",
+      "version": "0.2.0-rc.1",
+      "commit": "eda7de90a4414cdd07dc9bbbfb641af351a199b4",
+      "manifest_sha256": "2343e44b2e2d88d362d5659c40ddd3a60dee35e1d5e3d3262932975790163fb0",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-ohlc-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "022fae700aee186021f3655f2e3fef4dd8b6b793be8d812d55b903b7709772b9"
+    },
+    {
+      "id": "geometry",
+      "name": "hivedb-geometry",
+      "version": "0.2.0-rc.1",
+      "commit": "4aede87e8b9a20bdda2b2033abda66ac648f45df",
+      "manifest_sha256": "e4eab8625933169599d23ead4f7de4b689b3c93f7c556ec0abdde23b8e744ea1",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-geometry-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "5e3783f6d11916d2354e781be573fd40ef00dc3a04f0232f72f6ed1f8dfc4055"
+    },
+    {
+      "id": "ordered_ingress",
+      "name": "hivedb-ordered-ingress",
+      "version": "0.2.0-rc.1",
+      "commit": "7993076ed8ac16d08167b9f054fc8ea53ef27a21",
+      "manifest_sha256": "0f04ac322dcacf20f43c3c97e5b69189022a3278fa55030c7509b1a3636dcec7",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-ordered-ingress-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "b4b940cacb0771f943c94024fc00074e0919311117448d37a713dfc7e3512762"
+    },
+    {
+      "id": "parallel",
+      "name": "hivedb-parallel",
+      "version": "0.2.0-rc.1",
+      "commit": "00292b3257174b09d79fbed9999f598e12fe06a5",
+      "manifest_sha256": "560c32ddfe844ee25a418a94c8a8f0edfb047d567aca015bf0aebd743ef511d7",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-parallel-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "7ab411fa90d5045d94f94bdda93b49cce026c51cbe54229a1fcd287d9bd0d97d"
+    },
+    {
+      "id": "runtime",
+      "name": "hivedb-runtime",
+      "version": "0.2.0-rc.1",
+      "commit": "e6b887f1a6fd833035a0dcf871a1d7d7056668fe",
+      "manifest_sha256": "39b3f2112504ddf74cddb6d4b3a3969ffbe4a710e6fce600dce74e378c43ecfe",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-runtime-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "65c4c171248ca78d4e720381a4c4c30bb27af564cda3b69310a4263264701aa1"
+    },
+    {
+      "id": "writer_runtime",
+      "name": "hivedb-writer-runtime",
+      "version": "0.2.0-rc.1",
+      "commit": "b3936d073aae2154e6ca447c867d4387ee4244f0",
+      "manifest_sha256": "88e07b27aea70714f0ea2bad9cbbbc34d4d0b8dd3396c628ede50f3e8fe43252",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-writer-runtime-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "runtime"
+      ],
+      "sha256": "56db68650fbb117152cde3f12238905565048d7863fff34c2d5e35678a9e59ea"
+    },
+    {
+      "id": "writer_control",
+      "name": "hivedb-writer-control",
+      "version": "0.2.0-rc.1",
+      "commit": "393627e2373f89838495fa68b0b61072f8947acf",
+      "manifest_sha256": "7f1193cd68ecc948e6f72301d753e129c5b444f9bdf2a6f1ef84649b7fdde8c1",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-writer-control-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "writer_runtime"
+      ],
+      "sha256": "4bd4c208fe5b10e8a4043a4ca45a8fea7bd7d6af4f23042cc94aa59df87bc9c4"
+    },
+    {
+      "id": "c",
+      "name": "hivedb-c",
+      "version": "0.2.0-rc.1",
+      "commit": "c6626d178dbc5eb2c90a7b48031d6407df22cf82",
+      "manifest_sha256": "e415ab63b723082f08838def8067d0c503fe4768dc34689198a46a670175c18b",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-c-0.2.0-rc.1.tar.gz",
+      "requires_components": [],
+      "sha256": "d9bc850cf54bac5a21550a7d7dec59d86de2f6f40aec1f5842aef19d64128c10"
+    },
+    {
+      "id": "arrow",
+      "name": "hivedb-arrow",
+      "version": "0.2.0-rc.1",
+      "commit": "c2f8aa34514b5de573a172dff94d21d904295a44",
+      "manifest_sha256": "b971e0a604f4afd068dc3788c9260cafa5a7f9fe55377b7bd789f1adb4c3f885",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-arrow-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "351a5b43bfd017cb1b47741ed39a71a81a6cb3fb3e6c653edf94b98acce5a5ef"
+    },
+    {
+      "id": "parquet",
+      "name": "hivedb-parquet",
+      "version": "0.2.0-rc.1",
+      "commit": "355e2c3c492902d4baee5b727c601827fca1a5a8",
+      "manifest_sha256": "ea2b178f774622a89af712af5a2f1f6e680a18bce47e26edd0fb2df2a80a68f2",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-parquet-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "arrow"
+      ],
+      "sha256": "c5af29da6d19aa33f0864a8ddc0a916a1a64cf252091da157b95b5070f18f8d8"
+    },
+    {
+      "id": "lake",
+      "name": "hivedb-lake",
+      "version": "0.2.0-rc.1",
+      "commit": "c643a7a7b00fae4d577a2223b00316c067d98b53",
+      "manifest_sha256": "7ba9906ba051f8e7aab582b68a51805d135ff92651ea0464fcb3f618252ac9b8",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-lake-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "parquet"
+      ],
+      "sha256": "114bac61edec4c17066b993cd482b2dfc96ba28ae716cb6b81bab64258c81b18"
+    },
+    {
+      "id": "lake_s3",
+      "name": "hivedb-lake-s3",
+      "version": "0.2.0-rc.1",
+      "commit": "9940fef44fbb8441f8e3e75e4026bd8e6c4a3500",
+      "manifest_sha256": "3f94168d384b9e26586f825daad7c454bfa99c9767bcdf1047761e98f5e05047",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-lake-s3-0.2.0-rc.1.tar.gz",
+      "requires_components": [
+        "lake"
+      ],
+      "sha256": "22193c8858232a9f59c1ed23623c63bf23f00b0adebe0b0bccb21d24e832c7c6"
+    },
+    {
+      "id": "fence",
+      "name": "hivedb-fence",
+      "version": "0.2.0-rc.1",
+      "commit": "52e31088ca5346b4ec52356dcc9f70d8712ad4fa",
+      "manifest_sha256": "2160076982b79a781542c47a96f565eb2b226475cc4f349af07f12190e0f957d",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-fence-0.2.0-rc.1.tar.gz",
+      "requires_components": [],
+      "sha256": "05272be0d1067b4578f0235224611c72859198b077fbce271ff7173c44b76024"
+    },
+    {
+      "id": "flatfile",
+      "name": "hivedb-flatfile",
+      "version": "0.2.0-rc.2",
+      "commit": "2ac993842eb69eb3a12b097f17d635c0ada12388",
+      "manifest_sha256": "57f0d4e28c85662a5faa476dbd1ea5939575676a591d2251fb265bea62aac8a5",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-flatfile-0.2.0-rc.2.tar.gz",
+      "requires_components": [],
+      "sha256": "b6f2a7e4a518785350107c68e8f57bfacbfa4a49abf5aa1a59cf92133339d4e2"
+    },
+    {
+      "id": "pipeline",
+      "name": "hivedb-pipeline",
+      "version": "0.2.0-rc.2",
+      "commit": "97d6a1b64666cf6c3e845fbe3481a94e955ef8fe",
+      "manifest_sha256": "91bf1b4c8599db507212f81490005e4b97226c25d5a08b0356b9c047efbbec10",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-pipeline-0.2.0-rc.2.tar.gz",
+      "requires_components": [
+        "arrow"
+      ],
+      "sha256": "155cc3ecaf913531684f5d4b42a6dea2916f7564f1a1f8d06fb6641e9e077ebc"
+    },
+    {
+      "id": "duckdb",
+      "name": "hivedb-duckdb",
+      "version": "0.2.0-rc.2",
+      "commit": "40de4061294efa977d66737cf5c2549f2273b436",
+      "manifest_sha256": "1c12f188b405354465d41cffa9df32bba79dce6e66aa47b2942f254bf5a0242a",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-duckdb-0.2.0-rc.2.tar.gz",
+      "requires_components": [
+        "pipeline"
+      ],
+      "sha256": "117a4364d11e1fb4a6c434ebd09395b4f6e810be6c0b729f9292c6d89e25ed02"
+    },
+    {
+      "id": "postgres",
+      "name": "hivedb-postgres",
+      "version": "0.2.0-rc.2",
+      "commit": "c155d42a62703a1037bdfd9b9876933ab5198d50",
+      "manifest_sha256": "e6eb2e5a3ce0fa91ce26448bb12073bfd9205d6a0d63dae98812ad59d07d0f5b",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-postgres-0.2.0-rc.2.tar.gz",
+      "requires_components": [
+        "pipeline"
+      ],
+      "sha256": "b4dbf06956525ec0682a11bbb3063b24de3516d6429379f8f8dfd9f56effb5aa"
+    },
+    {
+      "id": "vectors",
+      "name": "hivedb-vectors",
+      "version": "0.2.0-rc.3",
+      "commit": "e4a107b3e820668919c221f694e0b8ea43fc2255",
+      "manifest_sha256": "637616f0cb0dec572de842cd9c903985ddf0858f4fa31780d6c21d0d340a035f",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-vectors-0.2.0-rc.3.tar.gz",
+      "requires_components": [
+        "plugin_api"
+      ],
+      "sha256": "64939394b924d56f2c2ede96fc5af95edb0dde4a79440755da2deb31b1ddac8b"
+    },
+    {
+      "id": "recovery",
+      "name": "hivedb-recovery",
+      "version": "0.2.0-rc.4-preview.1",
+      "commit": "a5765786c7bf835ed91d2278a80c6b2ea45d191f",
+      "manifest_sha256": "48c0912b98a27606e0c221ae17176f68605ee7107e45e8270104e6934fa1c6e0",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-recovery-0.2.0-rc.4-preview.1.tar.gz",
+      "requires_components": [
+        "fence"
+      ],
+      "sha256": "189dc8804403440f51acf5da637331e247ced053c920c9a6c5212f4ff00f7752"
+    },
+    {
+      "id": "quorum",
+      "name": "hivedb-quorum",
+      "version": "0.2.0-rc.4",
+      "commit": "94c05fc0ec082cfa1ad53c7be9f85ba8f2f48068",
+      "manifest_sha256": "fea8897a68a1356b568884a05109409b5bb387e1a03b696636c0118551f30523",
+      "source": "https://downloads.quanux.org/hivedb/0.2.0rc4/components/hivedb-quorum-0.2.0-rc.4.tar.gz",
+      "requires_components": [],
+      "sha256": "044a4d684bce98deceecba66a7872518eb5c562c40e50618362c0095cb5e748f"
+    }
+  ]
+}

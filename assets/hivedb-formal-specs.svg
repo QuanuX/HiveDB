@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 68" width="960" height="68" role="img" aria-label="Native core   /   C++26 / 22 optional components / D02   /   AGPL-3.0-only">
+<title>Native core   /   C++26 / 22 optional components / D02   /   AGPL-3.0-only</title>
+<defs>
+<linearGradient id="spectrum"><stop stop-color="#72f6ff"/><stop offset=".24" stop-color="#8f7cff"/><stop offset=".51" stop-color="#ff69c6"/><stop offset=".76" stop-color="#ffb45f"/><stop offset="1" stop-color="#d7ff69"/></linearGradient>
+
+</defs>
+<rect x="1" y="1" width="958" height="66" fill="#07080c" stroke="#20212c" stroke-width="2"/>
+<text x="40" y="39" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" letter-spacing="0" font-weight="500" text-anchor="start" fill="#c1c2ce">Native core   /   C++26</text>
+<text x="480" y="39" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" letter-spacing="0.1" font-weight="500" text-anchor="middle" fill="#bfaffb">22 optional components</text>
+<text x="920" y="39" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" letter-spacing="0" font-weight="500" text-anchor="end" fill="#c1c2ce">D02   /   AGPL-3.0-only</text>
+<rect x="1" y="64" width="958" height="3" opacity=".7" fill="url(#spectrum)"/>
+</svg>

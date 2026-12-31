@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 139" width="960" height="139" role="img" aria-label="At the decision · Through arrival 3 · No tick at or before 85 ns → Later evidence · Arrival 4 · A tick stamped 80 ns arrives → Reconstruction · Same exchange time · A different answer at cutoff 4">
+<title>At the decision · Through arrival 3 · No tick at or before 85 ns → Later evidence · Arrival 4 · A tick stamped 80 ns arrives → Reconstruction · Same exchange time · A different answer at cutoff 4</title>
+<defs>
+<linearGradient id="spectrum"><stop stop-color="#72f6ff"/><stop offset=".24" stop-color="#8f7cff"/><stop offset=".51" stop-color="#ff69c6"/><stop offset=".76" stop-color="#ffb45f"/><stop offset="1" stop-color="#d7ff69"/></linearGradient>
+
+</defs>
+<rect x="1" y="1" width="958" height="137" fill="#07080c" stroke="#20212c" stroke-width="2"/>
+<text x="40" y="37" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="13" letter-spacing="0.7" font-weight="600" text-anchor="start" fill="#71e9ee">01  /  AT THE DECISION</text>
+<text x="40" y="77" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" letter-spacing="-0.5" font-weight="600" text-anchor="start" fill="#e8ebf2">Through arrival 3</text>
+<text x="40" y="106" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" letter-spacing="0" font-weight="400" text-anchor="start" fill="#a1a6b8">No tick at or before 85 ns</text>
+<path d="M312 30L312 110" stroke="#242533" />
+<text x="312" y="77" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" letter-spacing="0" font-weight="500" text-anchor="middle" fill="#c5badc">›</text>
+<text x="346" y="37" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="13" letter-spacing="0.7" font-weight="600" text-anchor="start" fill="#bfaffb">02  /  LATER EVIDENCE</text>
+<text x="346" y="77" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" letter-spacing="-0.5" font-weight="600" text-anchor="start" fill="#e8ebf2">Arrival 4</text>
+<text x="346" y="106" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" letter-spacing="0" font-weight="400" text-anchor="start" fill="#a1a6b8">A tick stamped 80 ns arrives</text>
+<path d="M618 30L618 110" stroke="#242533" />
+<text x="618" y="77" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" letter-spacing="0" font-weight="500" text-anchor="middle" fill="#c5badc">›</text>
+<text x="652" y="37" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="13" letter-spacing="0.7" font-weight="600" text-anchor="start" fill="#f8a1cd">03  /  RECONSTRUCTION</text>
+<text x="652" y="77" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" letter-spacing="-0.5" font-weight="600" text-anchor="start" fill="#e8ebf2">Same exchange time</text>
+<text x="652" y="106" font-family="Inter,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" letter-spacing="0" font-weight="400" text-anchor="start" fill="#a1a6b8">A different answer at cutoff 4</text>
+</svg>
