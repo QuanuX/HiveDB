@@ -74,21 +74,29 @@ constexpr Text usage =
     "Scan filters exchange time in [from,until) and includes arrivals through as-of.\n"
     "Copyright (c) 2026 QuanuX. AGPL-3.0-only. No warranty.\n";
 
+// Consume one token at a time. A missing option value is rejected before access.
+const char *take(Args &args) {
+  if (args.empty())
+    invalid("incomplete option (see hive --help)");
+  const char *token = args.front();
+  args = args.subspan(1);
+  return token;
+}
+
 hivedb::Query query(Args args) {
   hivedb::Query result;
-  for (std::size_t i = 0; i < args.size(); ++i) {
-    const Text flag = args[i];
-    if (flag == "--exchange-order" && !result.exchange_order) {
+  while (!args.empty()) {
+    const Text flag = take(args);
+    if (flag == "--exchange-order" && !result.exchange_order)
       result.exchange_order = true;
-    } else if (flag == "--from" && !result.from && i + 1 < args.size()) {
-      result.from = number<I64>(args[++i], "from");
-    } else if (flag == "--until" && !result.until && i + 1 < args.size()) {
-      result.until = number<I64>(args[++i], "until");
-    } else if (flag == "--as-of" && !result.as_of && i + 1 < args.size()) {
-      result.as_of = number<U64>(args[++i], "as-of");
-    } else {
-      invalid("unknown, repeated or incomplete scan option (see hive --help)");
-    }
+    else if (flag == "--from" && !result.from)
+      result.from = number<I64>(take(args), "from");
+    else if (flag == "--until" && !result.until)
+      result.until = number<I64>(take(args), "until");
+    else if (flag == "--as-of" && !result.as_of)
+      result.as_of = number<U64>(take(args), "as-of");
+    else
+      invalid("unknown or repeated scan option (see hive --help)");
   }
   if (result.from && result.until && *result.from > *result.until)
     invalid("--from exceeds --until");
@@ -101,6 +109,44 @@ void receipt(U64 file_id, const hivedb::Receipt &r, Text kind = "committed") {
             << " last_seq=" << r.last_seq << " root=" << hivedb::hex(r.root) << '\n';
 }
 
+#ifndef HIVEDB_READER_ONLY
+// Validate every option and the input batch before sending anything to a writer.
+void append_batch(const std::filesystem::path &file, Args args) {
+  const char *socket = nullptr;
+  bool diagnostics = false;
+  auto options = args.subspan(6);
+  while (!options.empty()) {
+    const Text flag = take(options);
+    if (flag == "--validation-stats" && !diagnostics)
+      diagnostics = true;
+    else if (flag == "--writer" && !socket && !options.empty() && *options.front())
+      socket = take(options);
+    else
+      invalid("unknown, repeated or incomplete append option (see hive --help)");
+  }
+#ifdef _WIN32
+  if (socket)
+    throw Error(Errc::unsupported_feature, "the local socket writer requires POSIX");
+#endif
+  const auto file_id = id(args[2], "file ID");
+  const auto parent = Text(args[3]) == "empty" ? hivedb::Digest{} : hivedb::parse_digest(args[3]);
+  const auto request = id(args[4], "request ID");
+  const auto rows = batch(args[5]);
+  hivedb::ValidationStats stats;
+#ifndef _WIN32
+  if (socket)
+    receipt(file_id, hive::submit(file, file_id, socket, parent, request, rows, stats));
+  else
+#endif
+    receipt(file_id, hivedb::append(file, file_id, parent, request, rows, stats));
+  if (diagnostics)
+    std::cerr << "validation mode=" << stats.mode << " data_bytes=" << stats.data_bytes
+              << " checkpoint_bytes=" << stats.checkpoint_bytes << '\n';
+}
+#endif
+
+// Each command has an exact positional prefix. Only scan and append take
+// trailing options. Record operations have a separate dispatch table.
 void run(Args args) {
   if (args.size() == 1 && Text(args[0]) == "--help") {
     std::cout << usage;
@@ -171,35 +217,7 @@ void run(Args args) {
     hive::serve(file, id(args[2], "file ID"), args[3]);
 #endif
   } else if (op == "append" && args.size() >= 6) {
-    const char *socket = nullptr;
-    bool diagnostics = false;
-    for (std::size_t i = 6; i < args.size(); ++i) {
-      const Text flag = args[i];
-      if (flag == "--validation-stats" && !diagnostics)
-        diagnostics = true;
-      else if (flag == "--writer" && !socket && i + 1 < args.size() && *args[i + 1])
-        socket = args[++i];
-      else
-        invalid("unknown, repeated or incomplete append option (see hive --help)");
-    }
-#ifdef _WIN32
-    if (socket)
-      throw Error(Errc::unsupported_feature, "the local socket writer requires POSIX");
-#endif
-    const auto file_id = id(args[2], "file ID");
-    const auto parent = Text(args[3]) == "empty" ? hivedb::Digest{} : hivedb::parse_digest(args[3]);
-    const auto request = id(args[4], "request ID");
-    const auto rows = batch(args[5]);
-    hivedb::ValidationStats stats;
-#ifndef _WIN32
-    if (socket)
-      receipt(file_id, hive::submit(file, file_id, socket, parent, request, rows, stats));
-    else
-#endif
-      receipt(file_id, hivedb::append(file, file_id, parent, request, rows, stats));
-    if (diagnostics)
-      std::cerr << "validation mode=" << stats.mode << " data_bytes=" << stats.data_bytes
-                << " checkpoint_bytes=" << stats.checkpoint_bytes << '\n';
+    append_batch(file, args);
   } else if (op == "status" && args.size() == 4) {
     const auto file_id = id(args[2], "file ID");
     const auto request = id(args[3], "request ID");

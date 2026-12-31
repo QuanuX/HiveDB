@@ -5,7 +5,7 @@
 namespace hivedb {
 using detail::require;
 
-MirroredWriter::MirroredWriter(MirrorHead head, std::string primary, std::string replica)
+MirroredWriter::MirroredWriter(const MirrorHead &head, std::string primary, std::string replica)
     : head_(head), primary_(std::move(primary)), replica_(std::move(replica)) {
   detail::check_mirror_head(head_);
   require(!primary_.empty() && !replica_.empty() && primary_ != replica_, Errc::invalid_input,

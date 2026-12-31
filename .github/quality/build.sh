@@ -91,7 +91,7 @@ compile(){
 }
 check(){
   case "$id" in
-    HiveDB) ctest --test-dir "$build" --no-tests=error --output-on-failure -j1 -R '^(reader|fix|records|cli|restart)$'
+    HiveDB) ctest --test-dir "$build" --no-tests=error --output-on-failure -j1 -R '^(reader|fix|records|cli|restart|mirrored_writer|mirror_partition)$'
       bash query/tests/catalog.sh "$base/query" ;;
     flatfile|vectors|fence|quorum|recovery)
       export ETCD_BIN="$base/etcd-v3.5.37-linux-amd64/etcd"

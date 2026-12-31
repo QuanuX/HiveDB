@@ -90,7 +90,7 @@ void exercise(const fs::path &dir) {
 
   const auto ack1 = left(empty, 100, first);
   const auto ack2 = right(empty, 100, first);
-  const auto reply = [](MirrorAck ack) -> MirrorEndpoint {
+  const auto reply = [](const MirrorAck &ack) -> MirrorEndpoint {
     return [ack](const MirrorHead &, U, std::span<const Row>) { return ack; };
   };
   const auto reject = [&](auto mutate) {

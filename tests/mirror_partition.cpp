@@ -140,7 +140,7 @@ fs::path intent_path(const fs::path &dir, U id) { return dir / ("intent-" + std:
 
 // The client keeps each immutable term anchor and data intent separately
 // from the term journal. The oracle is an independent single-copy replay.
-Receipt prepare(const fs::path &dir, U id, const MirrorHead &anchor, Reply restored = {}) {
+Receipt prepare(const fs::path &dir, U id, const MirrorHead &anchor, const Reply &restored = {}) {
   const auto oracle = open_snapshot(dir / "oracle");
   const MirrorHead parent{oracle.file_id(),    oracle.stream(),      oracle.epoch(),
                           oracle.generation(), oracle.rows().size(), oracle.root()};

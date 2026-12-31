@@ -32,7 +32,7 @@ using MirrorEndpoint =
 // commit. Retry exactly the same input before accepting another request.
 class MirroredWriter {
 public:
-  MirroredWriter(MirrorHead head, std::string primary, std::string replica);
+  MirroredWriter(const MirrorHead &head, std::string primary, std::string replica);
   MirroredWriter(const MirroredWriter &) = delete;
   MirroredWriter &operator=(const MirroredWriter &) = delete;
   [[nodiscard]] const MirrorHead &head() const noexcept { return head_; }

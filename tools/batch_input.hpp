@@ -19,6 +19,9 @@
 #include "format/win32.hpp"
 #include <io.h>
 #else
+#ifndef HIVEDB_READER_ONLY
+#include "format/local_input.hpp"
+#endif
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -80,7 +83,7 @@ inline std::string input_bytes(const char *path, std::size_t max_bytes, const st
       if (fd >= 0)
         ::close(fd);
     }
-  } input{::open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_NOFOLLOW)};
+  } input{hivedb::detail::open_local_input(input_path(path))};
   struct stat info{};
   if (input.fd < 0 || ::fstat(input.fd, &info) != 0)
     throw Error(Errc::io, "cannot open " + label);

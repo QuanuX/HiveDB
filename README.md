@@ -25,6 +25,13 @@ That distinction matters wherever a system makes decisions from incomplete infor
 **Active beta · 0.2.0 RC4** · [Release files](https://github.com/QuanuX/HiveDB/releases/tag/v0.2.0-rc.4) · [Inspect the 22 plugins](distribution/README.md) · [Report a security issue](SECURITY.md)
 
 
+## Rolling source compatibility
+
+These changes apply when building the current source. The published RC4 archives retain their original contents.
+
+* On POSIX, snapshot reads and CSV, FIX and wide-record imports accept regular files under an explicit absolute path or the working directory. Use the direct path without symbolic links or `..` components. The reader checks the file it opened before parsing. A service should select its own files and grant access through the [query manifest](query/PROTOCOL.md).
+* The C++ mirror constructor now accepts its initial head by const reference and saves a copy. Recompile native mirror callers with the matching header and static library. Existing linked binaries and D02 stores need no conversion.
+
 ## Install with Conda
 
 The [rolling distribution](https://anaconda.org/QuanuX/hivedb) pairs the native [0.1.0 beta core](https://github.com/QuanuX/HiveDB/releases/tag/v0.1.0-beta.1) with optional 0.2.0 extensions. [Download HiveDB and review the prerequisites](https://quanux.org/HiveDB#install).

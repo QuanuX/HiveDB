@@ -803,7 +803,6 @@ bool LocalMirrorGrant::operator()(const MirrorRecoveryPlan &plan,
 Receipt recover_mirror(const MirrorRecoveryPlan &grant, std::span<const Row> pending,
                        const MirrorFence &fence, MirrorRecoveryMode mode) {
   const auto plan = grant;
-  const auto &parent = plan.acknowledged;
   check_recovery_plan(plan, pending);
   require((mode == MirrorRecoveryMode::create || mode == MirrorRecoveryMode::resume) && fence,
           Errc::invalid_input, "invalid recovery mode or missing fence");
@@ -824,7 +823,7 @@ Receipt recover_mirror(const MirrorRecoveryPlan &grant, std::span<const Row> pen
       source.dir.same_file(source.file.get(), Errc::io);
       publication->publish();
     }
-    return append_locked_pair(source, left, dest, right, plan, fence, parent, plan.request_id, rows,
+    return append_locked_pair(source, left, dest, right, plan, fence, plan.acknowledged, plan.request_id, rows,
                               plan.pending_digest);
   };
   if (mode == MirrorRecoveryMode::resume) {

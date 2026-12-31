@@ -1,6 +1,7 @@
 // Copyright (c) 2026 QuanuX
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "detail.hpp"
+#include "local_input.hpp"
 #ifndef HIVEDB_READER_ONLY
 #include "store/checkpoint.hpp"
 #endif
@@ -406,7 +407,7 @@ Snapshot open_snapshot(const std::filesystem::path &p, const OpenOptions &opts) 
 #ifdef _WIN32
   detail::Fd fd(detail::win32::open_file(p));
 #else
-  detail::Fd fd(::open(p.c_str(), O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC));
+  detail::Fd fd(detail::open_local_input(p));
 #endif
   fd.lock(detail::shared_lock);
   return detail::read_locked(fd.get(), opts).snapshot;
