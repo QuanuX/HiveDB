@@ -20,11 +20,10 @@ QuanuX HiveDB is an embedded C++26 time-series and event database. It captures e
 
 That distinction matters wherever a system makes decisions from incomplete information. A routing model may act on a location fix before a delayed correction arrives. A risk engine may reject an order before a new limit takes effect. An investigator can hold the original inputs fixed while comparing a different rule or a later view of the world.
 
-[Replay a decision](https://quanux.org/HiveDB#decision) where the observed quote was `100.05` and a late update revised it to `100.01`. Compare the [decision record and receipts](https://downloads.quanux.org/hivedb/0.2.0rc4/decision.json) with the [technical white paper](https://downloads.quanux.org/hivedb/0.2.0rc4/QuanuX-HiveDB-0.2.0-White-Paper.pdf) ([text edition](https://downloads.quanux.org/hivedb/0.2.0rc4/QuanuX-HiveDB-0.2.0-White-Paper.md)).
+[Replay a decision](https://quanux.org/HiveDB#decision) where the observed quote was `100.05` and a late update revised it to `100.01`. Compare the [decision record and receipts](https://downloads.quanux.org/hivedb/0.2.0rc4/decision.json) with the [technical white paper](https://github.com/QuanuX/HiveDB/releases/download/v0.2.0-rc.4/QuanuX-HiveDB-0.2.0-White-Paper.pdf) ([text edition](https://github.com/QuanuX/HiveDB/releases/download/v0.2.0-rc.4/QuanuX-HiveDB-0.2.0-White-Paper.md)).
 
 **Active beta · 0.2.0 RC4** · [Release files](https://github.com/QuanuX/HiveDB/releases/tag/v0.2.0-rc.4) · [Inspect the 22 plugins](distribution/README.md) · [Report a security issue](SECURITY.md)
 
-**Active beta · 0.2.0 RC4** · [Release files](https://github.com/QuanuX/HiveDB/releases/tag/v0.2.0-rc.4) · [Inspect the 22 plugins](distribution/README.md) · [Report a security issue](SECURITY.md)
 
 ## Install with Conda
 
