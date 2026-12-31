@@ -17,6 +17,10 @@
 #include <string_view>
 #include <vector>
 
+#ifdef HIVEDB_WITH_QUERY
+int hive_query_main(int argc, char **argv);
+#endif
+
 namespace {
 #ifndef HIVEDB_READER_ONLY
 using hive::input::batch;
@@ -38,6 +42,9 @@ constexpr Text usage =
     "HiveDB experimental Windows writer for compatibility tests only.\n"
 #endif
     "Usage: hive inspect FILE\n"
+#ifdef HIVEDB_WITH_QUERY
+    "       hive query OP --store-fd FD --manifest-sha256 HEX [ARGS...]\n"
+#endif
     "       hive verify FILE\n"
     "       hive scan FILE [--exchange-order] [--from N] [--until N] [--as-of N]\n"
     "       hive as-of FILE EXCHANGE_NS KNOWN_THROUGH [MAX_AGE_NS]\n"
@@ -230,6 +237,10 @@ int main(int argc, char **argv) {
     for (auto &arg : args)
       pointers.push_back(arg.data());
     char **argv = pointers.data();
+#endif
+#ifdef HIVEDB_WITH_QUERY
+    if (argc > 1 && Text(argv[1]) == "query")
+      return hive_query_main(argc - 1, argv + 1);
 #endif
     if (argc < 1)
       invalid(std::string(usage));

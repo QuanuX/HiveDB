@@ -35,7 +35,7 @@ prepare(){
   test "$(dpkg --print-architecture)" = amd64
   dpkg --compare-versions "$(cmake --version | awk 'NR==1 {print $3}')" ge 3.31
   sudo apt-get -o Acquire::Retries=3 update
-  sudo apt-get install -y --no-install-recommends clang-18 ninja-build zstd unzip libssl-dev libcurl4-openssl-dev libxml2-dev libjson-c-dev libpq-dev
+  sudo apt-get install -y --no-install-recommends clang-18 ninja-build zstd unzip nlohmann-json3-dev libssl-dev libcurl4-openssl-dev libxml2-dev libjson-c-dev libpq-dev
   [[ "$id" != HiveDB ]] || return 0
   sha256sum --check --strict SHA256SUMS
   archive=hivedb-0.2.0rc4-h09ab9a3_0.conda
@@ -80,7 +80,11 @@ compile(){
   fi
   cmake -S . -B "$build" "${options[@]}" "-DCMAKE_PREFIX_PATH=$paths" "-DCMAKE_INSTALL_PREFIX=$prefix"
   cmake --build "$build" --target install
-  if [[ "$id" == HiveDB ]]; then return 0; fi
+  if [[ "$id" == HiveDB ]]; then
+    cmake -S query -B "$base/query" "-DCMAKE_PREFIX_PATH=$prefix" -DCMAKE_BUILD_TYPE=Release -DHIVEDB_QUERY_CLI=ON
+    cmake --build "$base/query"
+    return 0
+  fi
   cmake -S .github/quality -B "$base/consume" "-DCMAKE_PREFIX_PATH=$prefix;$paths" \
     -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_BUILD_TYPE=Release
   cmake --build "$base/consume"

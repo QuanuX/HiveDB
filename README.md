@@ -42,6 +42,12 @@ hive --help
 
 Update with `conda update -n hivedb --override-channels -c QuanuX/label/rolling hivedb`. Record the installed versions and preserve the original pins for reproducible studies.
 
+### Read records and import exact decimal prices
+
+The separate [rolling query tools](query/) for Linux x86-64 and ARM64 preserve source digits, expose receipt-backed record reads, and support vector and lake queries. This package leaves the frozen RC4 executable in place.
+
+    conda create -n hivedb-tools --override-channels -c QuanuX/label/latest -c conda-forge hivedb-query=0.2.0rc4
+
 ### Freeze the RC4 beta
 
 To use the same beta selection in a new environment, run the following commands.
